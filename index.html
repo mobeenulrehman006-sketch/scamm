@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Mano ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #ffe6eb;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='22' font-size='22'>💗</text></svg>"), auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    text-align: center;
+    z-index: 2;
+    padding: 40px;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+    color: #d6336c;
+  }
+
+  p {
+    font-size: 1.3rem;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  button {
+    padding: 12px 28px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px;
+    position: relative;
+  }
+
+  #yes {
+    background-color: #ff4d6d;
+    color: white;
+  }
+
+  #no {
+    background-color: #adb5bd;
+    color: white;
+    position: absolute;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    bottom: -30px;
+    font-size: 24px;
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HEARTS -->
+<script>
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+
+  for (let i = 0; i < 12; i++) {
+    setTimeout(createHeart, i * 250);
+  }
+  setInterval(createHeart, 500);
+</script>
+
+<div class="container" id="page1">
+  <h1>Sweetheart, will you be my Valentine? 💖</h1>
+  <p>I wanted to ask you this in a special way.</p>
+
+  <button id="yes" onclick="showPage2()">Yes</button>
+  <button id="no">No</button>
+</div>
+
+<script>
+  const noButton = document.getElementById("no");
+
+  function moveNo() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+  }
+
+  noButton.addEventListener("mouseover", moveNo);
+  noButton.addEventListener("click", moveNo);
+
+  function showPage2() {
+    document.getElementById("page1").innerHTML = `
+      <h1>You said YES ❤️</h1>
+      <p>
+        Ever since I’ve met you I’ve been crazy in love with you.<br><br>
+        Mano, I love you to the moon and back 🌙✨<br><br>
+        You’re my princess 👑<br><br>
+        So grateful for you every day…
+      </p>
+      <button onclick="showPage3()">One last thing… 💌</button>
+    `;
+  }
+
+  function showPage3() {
+    document.getElementById("page1").innerHTML = `
+      <h1>🌹 💐 🤍</h1>
+      <p>
+        Dear Mano, my sweetheart,<br><br>
+        I hope this wasn’t cringy or I at least hope this met your standards.
+        Meri jaan, I love you so much and I am so grateful to celebrate my
+        Valentine’s with you, my princess.<br><br>
+
+        You make me the happiest and I cannot wait to spend the rest of my life
+        with you as well. You are an insanely gorgeous girlfriend who not just
+        loves me but cares for me as well. Feeds me, takes care of my health and
+        so much more.<br><br>
+
+        I thank God for blessing me with you and with such a loving partner.<br><br>
+
+        Yours truly,<br>
+        <strong>Mobeen :)</strong>
+      </p>
+      <div style="font-size:3rem;">🌹 🤍 🌸 💐 🌹</div>
+    `;
+  }
+</script>
+
+</body>
+</html>
